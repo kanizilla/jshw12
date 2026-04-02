@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Random Anime Character</h2>
+<button onclick="start()">Get Character</button><br><br>
+
+<img id="charImg" width="300"><br><br>
+<h3 id="charName"></h3>
+
+<script>
+
+async function getCharacter(callback) {
+  try {
+    const response = await fetch("https://api.jikan.moe/v4/random/characters");
+
+    if (!response.ok) {
+      throw new Error("Error");
+    }
+
+    const data = await response.json();
+
+    document.getElementById("charImg").src = data.data.images.jpg.image_url;
+    document.getElementById("charName").textContent = data.data.name;
+
+    callback("success");
+
+  } catch (err) {
+    console.log(err);
+    callback("fail");
+  }
+}
+
+function start() {
+  getCharacter(function(msg) {
+    console.log(msg);
+  });
+}
+
+</script>
+
+</body>
+</html>
